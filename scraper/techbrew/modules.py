@@ -38,6 +38,8 @@ def start_browser():
         co.set_argument('--disable-gpu')
         co.set_argument('--disable-dev-shm-usage')
         co.set_argument('--remote-allow-origins=*')
+        co.set_browser_path('/usr/bin/google-chrome')
+        co.auto_port(True)
 
     # Initialize ChromiumPage with options
     driver = ChromiumPage(addr_or_opts=co)
