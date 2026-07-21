@@ -49,7 +49,7 @@ def url_exists(article_url, session):
 def summarize_text(text):
     # Generate summary between 80 to 110 tokens ~ 60-80 words
     # Truncate text to first 3000 characters to avoid hitting model limits and to ensure the most relevant content is summarized
-    summary = summarizer(text[:3000], max_length=110, min_length=80, do_sample=False)
+    summary = summarizer(text[:3000], max_length=110, min_length=80, do_sample=False, truncation=True)
     return summary[0]['summary_text']
 
 def embedding_builder(text, content):
