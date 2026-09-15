@@ -8,6 +8,7 @@ through them, fresh articles come from
 the get /articles endpoint and appended to the list.*/
 
 const CACHE_KEY = "techcards-reading-state"
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours TTL
 
 export function saveReadingState(
   articles: Article[],
@@ -45,7 +46,22 @@ export function getReadingState() {
 
   if (!cached) return null
 
-  return JSON.parse(cached)
+  try {
+    const readingState = JSON.parse(cached)
+
+    if (
+      typeof readingState.timestamp !== "number" ||
+      Date.now() - readingState.timestamp >= CACHE_TTL_MS
+    ) {
+      localStorage.removeItem(CACHE_KEY)
+      return null
+    }
+
+    return readingState
+  } catch {
+    localStorage.removeItem(CACHE_KEY)
+    return null
+  }
 }
 
 const READ_IDS_KEY = "techcards-read-article-ids"
